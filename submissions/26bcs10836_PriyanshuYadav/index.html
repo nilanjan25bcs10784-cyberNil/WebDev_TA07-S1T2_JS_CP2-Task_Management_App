@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskBoard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER: icon + big title + sub heading -->
+  <header class="header">
+    <div class="logo">&#10003;</div>
+    <div>
+      <h1 class="title">TaskManager </h1>
+      <p class="subtitle">Create projects and keep track of your tickets</p>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="main">
+
+    <!-- LEFT: projects panel -->
+    <section class="panel projects-panel">
+      <h2 class="panel-title">Projects</h2>
+
+      <div class="project-form">
+        <input type="text" id="project-name" class="text-input" placeholder="Enter project name">
+        <button id="create-project-button" class="btn btn-primary">Create project</button>
+      </div>
+
+      <!-- JS adds project items (li with a button inside) here -->
+      <ul id="project-list" class="project-list"></ul>
+    </section>
+
+    <!-- RIGHT: tickets panel -->
+    <section class="panel tickets-panel">
+      <div class="tickets-top">
+        <div>
+          <h2 id="active-project-name" class="panel-title">No project selected</h2>
+          <p id="ticket-count" class="ticket-count">0 ticket(s)</p>
+        </div>
+        <!-- disabled until a project is selected (JS removes "disabled") -->
+        <button id="create-ticket-button" class="btn btn-primary" disabled>Create ticket</button>
+      </div>
+
+      <!-- JS adds ticket cards here -->
+      <div id="ticket-list" class="ticket-list"></div>
+      <p id="empty-state" class="empty-text">Create a project and select it to see its tickets.</p>
+    </section>
+
+  </main>
+
+  <!-- MODAL: hidden by default, JS adds class "open" to show it -->
+  <div id="ticket-modal" class="modal-overlay">
+    <div id="ticket-form" class="modal">
+
+      <div class="modal-top">
+        <h2 id="modal-title" class="modal-title">Create ticket</h2>
+        <button id="close-modal-button" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <label for="ticket-title" class="label">Ticket title</label>
+      <input type="text" id="ticket-title" class="text-input" placeholder="e.g. Fix login bug">
+
+      <label for="ticket-description" class="label">Ticket description</label>
+      <textarea id="ticket-description" class="text-input textarea" placeholder="Describe the task"></textarea>
+
+      <p class="label">Priority</p>
+      <div class="priority-row">
+        <label class="priority-option high">
+          <input type="radio" name="priority" value="high"> High
+        </label>
+        <label class="priority-option medium">
+          <input type="radio" name="priority" value="medium" checked> Medium
+        </label>
+        <label class="priority-option low">
+          <input type="radio" name="priority" value="low"> Low
+        </label>
+      </div>
+
+      <button id="submit-ticket-button" class="btn btn-primary btn-full">Create ticket</button>
+    </div>
+  </div>
+
+  <!--
+    TICKET CARD STRUCTURE (for your JS to build). Class on the card = high / medium / low.
+
+    <div class="ticket medium">
+      <div class="ticket-top">
+        <span class="ticket-id">#1</span>
+        <span class="badge medium">Medium</span>
+      </div>
+      <h3 class="ticket-title">Ticket title</h3>
+      <p class="ticket-desc">Ticket description</p>
+      <div class="ticket-actions">
+        <button class="btn btn-edit">Edit</button>
+        <button class="btn btn-delete">Delete</button>
+      </div>
+    </div>
+  -->
+
+  <script src="script.js"></script>
+</body>
+</html>
