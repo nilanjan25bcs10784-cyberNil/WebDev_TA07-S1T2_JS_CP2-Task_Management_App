@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management App</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">T</div>
+                <div>
+                    <h2>Task Manager</h2>
+                    <small>Project workspace</small>
+                </div>
+            </div>
+
+            <h3 class="section-label">YOUR PROJECTS</h3>
+            <ul class="projects" aria-label="Your projects"></ul>
+
+            <div class="project-form">
+                <label class="visually-hidden" for="project-name">Project name</label>
+                <input class="project-name" id="project-name" type="text" placeholder="Enter project name"
+                    aria-label="Project name" aria-describedby="project-error" maxlength="60" />
+                <p class="field-error project-error" id="project-error" aria-live="polite"></p>
+                <button class="create-project primary-btn" type="button">+ Create project</button>
+            </div>
+        </aside>
+
+        <main class="workspace">
+            <div class="topbar">
+                <div class="workspace-heading">
+                    <p class="breadcrumb">Projects / Workspace</p>
+                    <h1 class="active-project-name">Select a project</h1>
+                    <p class="ticket-count" aria-live="polite">No active project</p>
+                    <p class="completion-summary" aria-live="polite"></p>
+                </div>
+                <div class="workspace-actions">
+                    <button class="rename-project-btn secondary-btn" type="button" disabled>Rename project</button>
+                    <button class="delete-project-btn" type="button" disabled>Delete project</button>
+                    <button class="open-modal-btn primary-btn" type="button" disabled>+ Create ticket</button>
+                </div>
+            </div>
+
+            <section class="panel" aria-labelledby="tickets-heading">
+                <div class="panel-heading-row">
+                    <h2 id="tickets-heading">Tickets</h2>
+                    <div class="ticket-tools">
+                        <label class="visually-hidden" for="ticket-search">Search tickets</label>
+                        <input class="ticket-search" id="ticket-search" type="search"
+                            placeholder="Search title or description..." disabled />
+                        <label class="visually-hidden" for="priority-filter">Filter by priority</label>
+                        <select class="priority-filter" id="priority-filter" disabled>
+                            <option value="all">All</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="empty-state">Create or select a project to view its tickets.</p>
+                <div class="tickets" aria-live="polite"></div>
+            </section>
+        </main>
+    </div>
+
+    <div class="create-ticket-modal close-modal" role="dialog" aria-modal="true"
+        aria-labelledby="modal-heading" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-heading">
+                <h2 id="modal-heading">Create ticket</h2>
+                <button class="close-modal-btn secondary-btn" type="button" aria-label="Close modal">×</button>
+            </div>
+            <form class="ticket-input-form" novalidate>
+                <label for="title">Title</label>
+                <input id="title" type="text" name="title" placeholder="Enter ticket title"
+                    aria-describedby="title-error" maxlength="100" />
+                <p class="field-error" id="title-error" aria-live="polite"></p>
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" placeholder="Describe the task"
+                    aria-describedby="description-error" maxlength="400"></textarea>
+                <p class="field-error" id="description-error" aria-live="polite"></p>
+
+                <fieldset>
+                    <legend>Priority</legend>
+                    <div class="priority-options">
+                        <label class="priority-option"><input class="priority high" type="radio" name="priority"
+                                value="high" /><span>High</span></label>
+                        <label class="priority-option"><input class="priority medium" type="radio" name="priority"
+                                value="medium" checked /><span>Medium</span></label>
+                        <label class="priority-option"><input class="priority low" type="radio" name="priority"
+                                value="low" /><span>Low</span></label>
+                    </div>
+                    <p class="field-error" id="priority-error" aria-live="polite"></p>
+                </fieldset>
+                <button class="create-ticket primary-btn" type="submit">Create ticket</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
